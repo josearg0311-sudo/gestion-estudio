@@ -96,11 +96,18 @@ const TIENE = {
   room: { onPeers: (f) => { pares = f; }, presence: async (p) => { pres = { ...pres, ...p }; await sigue(); } },
 };
 window.claude = { use: async (n) => { await dentro; return TIENE[n] || null; }, hot: { ready: (f) => { dentro.then(() => f({})); }, snapshot: () => {} } };
+/* ---- Instalar como app ---- */
+let ofrece = null; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ofrece = e; });
+const puesta = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true, ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 window.Nube = {
+  instalada: puesta,
+  instala: async () => { if (!ofrece) return false; const e = ofrece; ofrece = null; e.prompt(); return true; },
+  pasos: () => ios ? '<ol class="pasos"><li>Abre esta página en Safari.</li><li>Toca el botón Compartir, el cuadrado con una flecha hacia arriba.</li><li>Elige «Añadir a pantalla de inicio» y luego «Añadir».</li></ol>' : /Android/.test(navigator.userAgent) ? '<ol class="pasos"><li>Abre esta página en Chrome.</li><li>Toca los tres puntos de arriba a la derecha.</li><li>Elige «Instalar app» o «Añadir a pantalla de inicio».</li></ol>' : '<ol class="pasos"><li>Abre esta página en Chrome o Edge.</li><li>Busca el ícono de instalar al final de la barra de direcciones, o entra al menú del navegador.</li><li>Elige «Instalar Fuero». Si no aparece, puede que ya esté instalada.</li></ol>',
   perfil: '', get correo() { return yo?.email || ''; },
   salir: async () => { await Nube.olvida(); await sb.auth.signOut({ scope: 'local' }); location.reload(); },
   miembros: () => pide(sb.from('miembros').select('*').order('creado')),
   invita: (n, p) => pide(sb.rpc('invita', { p_nombre: n, p_perfil: p })),
+  anula: (p) => pide(sb.rpc('anula', { p_perfil: p })),
   codigoClave: (u) => pide(sb.rpc('codigo_clave', { p_uid: u })),
   acceso: (u, a) => pide(sb.rpc('acceso', { p_uid: u, p_activo: a })),
   cambia: async (antes, clave) => { const a = await sb.auth.signInWithPassword({ email: yo.email, password: antes }); if (a.error) return a.error.code === 'invalid_credentials' ? 'Tu clave actual no es correcta.' : 'No se pudo comprobar. Vuelve a intentarlo.'; const r = await sb.auth.updateUser({ password: clave }); return r.error ? dice(r.error) : ''; },
@@ -120,7 +127,7 @@ const cta = async (d) => { let r; try { r = await fetch(SITIO + '/functions/v1/c
 const entra = async (email, password) => { const r = await sb.auth.signInWithPassword({ email, password }); if (r.error) throw r.error; await pasa(r.data.session); };
 const P = {
   entrar(correo = '', aviso = '') {
-    pinta(`<h1>Oficina del estudio</h1><p>${aviso || 'Entra con tu cuenta.'}</p><form id="nf">${campo('nc', 'Correo', 'email', 'username', correo)}${campo('nk', 'Clave', 'password', 'current-password')}${verC}<p class="err" role="alert"></p><button class="b p">Entrar</button><div class="bts" style="margin-top:14px"><button type="button" class="b" data-n="crear">Crear mi cuenta y clave</button><button type="button" class="b" data-n="olvide">Olvidé mi clave</button></div></form>`);
+    pinta(`<img class="ap" src="iconos/icono.svg" alt="" width="72" height="72"><h1>Fuero</h1><p>${aviso || 'La oficina del estudio. Entra con tu cuenta.'}</p><form id="nf">${campo('nc', 'Correo', 'email', 'username', correo)}${campo('nk', 'Clave', 'password', 'current-password')}${verC}<p class="err" role="alert"></p><button class="b p">Entrar</button><div class="bts" style="margin-top:14px"><button type="button" class="b" data-n="crear">Crear mi cuenta y clave</button><button type="button" class="b" data-n="olvide">Olvidé mi clave</button></div></form>`);
     forma(() => entra($('nc').value.trim(), $('nk').value));
   },
   crear(codigo = '') {

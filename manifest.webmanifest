@@ -1,6 +1,7 @@
 {
- "name": "Gestión del estudio",
- "short_name": "Estudio",
+ "name": "Fuero",
+ "short_name": "Fuero",
+ "description": "Casos, clientes, agenda y cobros del estudio.",
  "lang": "es",
  "start_url": "./",
  "scope": "./",

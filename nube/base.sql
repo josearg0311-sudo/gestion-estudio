@@ -179,3 +179,12 @@ create policy "el equipo borra archivos" on storage.objects for delete to authen
 -- indice_auditoria
 drop index if exists public.docs_lg_i;
 create index docs_col_i on public.docs (col, borrado);
+
+-- anula_invitacion
+create function public.anula(p_perfil text) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if not privado.es_dueno() then raise exception 'sin permiso' using errcode = '42501'; end if;
+  update privado.codigos set vence = now() where perfil = p_perfil and usado is null and tipo = 'equipo';
+end $$;
+revoke all on function public.anula(text) from public, anon, authenticated;
+grant execute on function public.anula(text) to authenticated;
