@@ -1,6 +1,6 @@
 {
- "name": "Fuero",
- "short_name": "Fuero",
+ "name": "R&R",
+ "short_name": "R&R",
  "description": "Casos, clientes, agenda y cobros del estudio.",
  "lang": "es",
  "start_url": "./",
@@ -11,17 +11,17 @@
  "theme_color": "#430d1c",
  "icons": [
   {
-   "src": "iconos/icono-192.png",
+   "src": "iconos/rr-192.png",
    "sizes": "192x192",
    "type": "image/png"
   },
   {
-   "src": "iconos/icono-512.png",
+   "src": "iconos/rr-512.png",
    "sizes": "512x512",
    "type": "image/png"
   },
   {
-   "src": "iconos/icono-512.png",
+   "src": "iconos/rr-m.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"

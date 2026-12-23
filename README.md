@@ -1,4 +1,4 @@
-# Fuero
+# R&R
 
 Página web para administrar un estudio jurídico: casos, clientes, agenda, cobros, documentos y modelos de escritos.
 

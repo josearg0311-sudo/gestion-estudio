@@ -102,7 +102,7 @@ const puesta = () => matchMedia('(display-mode: standalone)').matches || navigat
 window.Nube = {
   instalada: puesta,
   instala: async () => { if (!ofrece) return false; const e = ofrece; ofrece = null; e.prompt(); return true; },
-  pasos: () => ios ? '<ol class="pasos"><li>Abre esta página en Safari.</li><li>Toca el botón Compartir, el cuadrado con una flecha hacia arriba.</li><li>Elige «Añadir a pantalla de inicio» y luego «Añadir».</li></ol>' : /Android/.test(navigator.userAgent) ? '<ol class="pasos"><li>Abre esta página en Chrome.</li><li>Toca los tres puntos de arriba a la derecha.</li><li>Elige «Instalar app» o «Añadir a pantalla de inicio».</li></ol>' : '<ol class="pasos"><li>Abre esta página en Chrome o Edge.</li><li>Busca el ícono de instalar al final de la barra de direcciones, o entra al menú del navegador.</li><li>Elige «Instalar Fuero». Si no aparece, puede que ya esté instalada.</li></ol>',
+  pasos: () => ios ? '<ol class="pasos"><li>Abre esta página en Safari.</li><li>Toca el botón Compartir, el cuadrado con una flecha hacia arriba.</li><li>Elige «Añadir a pantalla de inicio» y luego «Añadir».</li></ol>' : /Android/.test(navigator.userAgent) ? '<ol class="pasos"><li>Abre esta página en Chrome.</li><li>Toca los tres puntos de arriba a la derecha.</li><li>Elige «Instalar app» o «Añadir a pantalla de inicio».</li></ol>' : '<ol class="pasos"><li>Abre esta página en Chrome o Edge.</li><li>Busca el ícono de instalar al final de la barra de direcciones, o entra al menú del navegador.</li><li>Elige «Instalar R&amp;R». Si no aparece, puede que ya esté instalada.</li></ol>',
   perfil: '', get correo() { return yo?.email || ''; },
   salir: async () => { await Nube.olvida(); await sb.auth.signOut({ scope: 'local' }); location.reload(); },
   miembros: () => pide(sb.from('miembros').select('*').order('creado')),
@@ -127,7 +127,7 @@ const cta = async (d) => { let r; try { r = await fetch(SITIO + '/functions/v1/c
 const entra = async (email, password) => { const r = await sb.auth.signInWithPassword({ email, password }); if (r.error) throw r.error; await pasa(r.data.session); };
 const P = {
   entrar(correo = '', aviso = '') {
-    pinta(`<img class="ap" src="iconos/icono.svg" alt="" width="72" height="72"><h1>Fuero</h1><p>${aviso || 'La oficina del estudio. Entra con tu cuenta.'}</p><form id="nf">${campo('nc', 'Correo', 'email', 'username', correo)}${campo('nk', 'Clave', 'password', 'current-password')}${verC}<p class="err" role="alert"></p><button class="b p">Entrar</button><div class="bts" style="margin-top:14px"><button type="button" class="b" data-n="crear">Crear mi cuenta y clave</button><button type="button" class="b" data-n="olvide">Olvidé mi clave</button></div></form>`);
+    pinta(`<img class="ap" src="iconos/rr-192.png" alt="" width="112" height="112"><h1>R&amp;R</h1><p>${aviso || 'La oficina del estudio. Entra con tu cuenta.'}</p><form id="nf">${campo('nc', 'Correo', 'email', 'username', correo)}${campo('nk', 'Clave', 'password', 'current-password')}${verC}<p class="err" role="alert"></p><button class="b p">Entrar</button><div class="bts" style="margin-top:14px"><button type="button" class="b" data-n="crear">Crear mi cuenta y clave</button><button type="button" class="b" data-n="olvide">Olvidé mi clave</button></div></form>`);
     forma(() => entra($('nc').value.trim(), $('nk').value));
   },
   crear(codigo = '') {
