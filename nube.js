@@ -73,7 +73,7 @@ let canal = null, unido = false, pres = {}, pares = null;
 function escucha() {
   canal = sb.channel('estudio', { config: { private: true, presence: { key: TAB } } });
   canal.on('broadcast', { event: 'cambio' }, cambio);
-  canal.on('presence', { event: 'sync' }, () => pares?.({ peers: Object.entries(canal.presenceState()).map(([k, l]) => { const p = l.at(-1); return { kind: 'viewer', by: p.u, presence: { v: p.v }, updatedAt: p.t, sameTab: k === TAB }; }) }));
+  canal.on('presence', { event: 'sync' }, () => pares?.({ peers: Object.entries(canal.presenceState()).map(([k, l]) => { const p = l.at(-1); return { kind: 'viewer', by: p.u, presence: { v: p.v, c: p.c }, updatedAt: p.t, sameTab: k === TAB }; }) }));
   canal.subscribe((e) => { unido = e === 'SUBSCRIBED'; if (unido) { cambio(); if (pres.v) sigue(); } });
 }
 const sigue = async () => { if (unido) await canal.track({ ...pres, u: yo.id, t: Date.now() }); };
