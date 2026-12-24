@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><title>R&amp;R</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self' 'unsafe-inline';font-src 'self';img-src 'self' data: blob:;media-src blob:;connect-src 'self' blob: https://ipezqafjtlpvperazrex.supabase.co wss://ipezqafjtlpvperazrex.supabase.co;worker-src 'self' blob:;manifest-src 'self';base-uri 'none';form-action 'none'">
-<meta name="version" content="86f93a033c"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#430d1c">
+<meta name="version" content="7fb37e7d22"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#430d1c">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="iconos/rr-48.png" type="image/png" sizes="48x48"><link rel="icon" href="iconos/rr-192.png" type="image/png" sizes="192x192"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="R&amp;R"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="apple-touch-icon" href="iconos/rr-180.png">
 <link rel="preload" href="lib/letra-texto-2.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="lib/letra-titulo-2.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -500,9 +500,32 @@ main:not([data-v=panel]) .avb p{display:none}main:not([data-v=panel]) .avb{paddi
 @media(max-width:600px){#dlg .in input[type=date],#dlg .in input[type=time]{font-size:15.5px;padding-inline:8px 6px}#dlg .in:has(>input[type=date]) .ic,#dlg .in:has(>input[type=time]) .ic{display:none!important}#dlg .in:has(>input[type=date]),#dlg .in:has(>input[type=time]){grid-template-columns:minmax(0,1fr)!important}}
 .nro{width:auto;min-width:104px;white-space:nowrap}
 .sheet{overflow-x:clip}#dlg{overflow-x:hidden}
+/* ===== arreglos en celular ===== */
+.lb i{flex:none}.lb i[hidden]{display:none}#dlg form>.h .lb{white-space:nowrap}#dlg form>.h.ent{grid-column:1/-1}#dlg form>.ent .lb{white-space:normal}
+#toast span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;line-height:1.35}#toast button{flex:none!important;width:auto}
+.k b{white-space:normal;overflow-wrap:break-word;text-wrap:balance}.par{flex-wrap:wrap}
+@media(max-width:700px){.hd h2{flex:1 1 170px;min-width:0}
+.hero .top .bts:has(>:nth-child(3)){display:flex;flex-wrap:wrap}.hero .top .bts:has(>:nth-child(3))>*{flex:1 1 auto;padding-inline:14px}
+.sbf{gap:7px;padding-inline:9px}.arb{grid-template-columns:repeat(auto-fit,minmax(min(100%,156px),1fr))!important}.sbf span{min-width:0}
+main:not([data-v=panel]) .avb{flex-wrap:nowrap;gap:12px;padding:7px 8px 7px 13px}main:not([data-v=panel]) .avb>div:first-child{flex:1 1 0;min-width:0}main:not([data-v=panel]) .avb strong{font-size:15.5px;line-height:1.25}main:not([data-v=panel]) .avb .bts .b:first-child:not(:last-child){display:none}}
+.row .ac,.row .par{min-width:0;max-width:100%}@media(max-width:600px){.row .ac{flex-wrap:wrap;flex:0 1 auto}.row .par{display:flex;gap:8px}.row .par .b{padding-inline:11px}}
+.pg>span{flex-wrap:wrap}#toast{border-radius:12px}#toast button{border-radius:8px}
+@media(max-width:600px){details:has(>table){overflow-x:auto}details>table{min-width:max-content}details>table :is(td,th){padding-inline:8px}
+.b{max-width:100%}.bts .b,.pn .b.s,.hd .b{white-space:normal;line-height:1.2}.row:not(.w)>div:not(.ac):not(.bts){min-width:min(100%,130px);overflow-wrap:break-word}.row{flex-wrap:wrap}.bar.g .num{white-space:normal;text-align:right}
+.fold,.case,.sbf{min-width:0}[data-tam=x] .tg,[data-tam=g] .tg{white-space:normal}}
+@media(max-width:380px){[data-tam=x] .row{padding-inline:11px}[data-tam=x] .bar.g{grid-template-columns:1fr auto}[data-tam=x] .bar.g>div{grid-row:2;grid-column:1/-1}}
+.nro>*{display:block}#dlg .b.s{flex:none;white-space:nowrap;padding-inline:12px}
+@media(max-width:600px){.row:not(.w):has(>.num)>div:not(.ac):not(.bts){min-width:74px}}
+@media(max-width:600px){[data-v=finanzas] dl{grid-template-columns:1fr auto}}
+.nro{gap:9px}#dlg button.b.s{padding-inline:12px!important;width:auto;min-width:max-content}
+@media(max-width:600px){.row:not(.w):has(>.num){column-gap:8px}.row:not(.w):has(>.num)>div:not(.ac):not(.bts){min-width:56px;flex:1 1 56px}.row:has(>.num) .b.s{padding-inline:10px}}
+#dlg .row .ac{flex:none;min-width:max-content}#dlg .row>div:not(.ac){min-width:0}
+@media(max-width:600px){.row:not(.w):has(>.num) .tg{padding-inline:8px}}
+@media(min-width:701px){.fl .tg{white-space:normal;padding-inline:9px;text-align:center}.fl>*{min-width:0}.day .dl{flex-wrap:wrap}}
+.ev{hyphens:auto}@media(min-width:701px) and (max-width:1250px){.sem .dl{gap:3px}.sem .dl span{font-size:12.5px;letter-spacing:-.02em}.k,.hoja .k{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
 </style></head><body>
 <div id="gate"><div class="li"><svg class="art" data-art aria-hidden="true"></svg></div><div id="gx"><h1>Abriendo el estudio</h1><p>Trayendo la información más reciente.</p></div></div>
 <input type="file" id="sf" multiple hidden accept=".pdf,.docx,.xlsx,.pptx,.png,.jpg,.jpeg,.webp,.gif,.svg,.mp4,.webm,.mp3,.m4a,.csv,.txt,.md,.json,.zip" aria-label="Subir archivos"><input type="file" id="rf" hidden accept=".zip,.json,application/json,application/zip"><input type="file" id="mf" multiple hidden accept=".docx,.txt,.md,.pdf" aria-label="Subir modelos"><input type="file" id="lf" hidden accept="image/*"><div id="app" hidden><aside id="lat"><div class="brand" id="brand"></div><nav id="nav" aria-label="Principal"></nav><div class="who" id="who"></div></aside><div id="col"><div id="bar"></div><main id="main"></main></div></div>
 <dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
-<script src="lib/supabase.js"></script><script src="nube.js?v=86f93a033c"></script><script src="app.js?v=86f93a033c"></script>
-<script src="instala.js?v=86f93a033c"></script></body></html>
+<script src="lib/supabase.js"></script><script src="nube.js?v=7fb37e7d22"></script><script src="app.js?v=7fb37e7d22"></script>
+<script src="instala.js?v=7fb37e7d22"></script></body></html>
