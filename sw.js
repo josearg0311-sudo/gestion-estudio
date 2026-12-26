@@ -1,5 +1,5 @@
 /* Guarda la página (no los datos) para que abra rápido. Los datos siempre vienen de la nube. */
-const V='estudio-6';
+const V='estudio-7';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('estudio-')&&k!==V)await caches.delete(k);await clients.claim()})()));
 /* Con buena señal, siempre lo último de la red. Si la red tarda más de 0,7 s, abre lo guardado (página y programas de la
@@ -9,7 +9,7 @@ const renueva=async(c,r)=>{const t=await r.clone().text(),v=(t.match(/app\.js\?v
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!u.href.startsWith(self.registration.scope)||/version\.txt$/.test(u.pathname))return;const fijo=/\/(img|lib|iconos)\//.test(u.pathname),nav=e.request.mode==='navigate';
 let fin;e.waitUntil(new Promise(r=>fin=r));
 e.respondWith((async()=>{const c=await caches.open(V),g=await c.match(nav?self.registration.scope:e.request,{ignoreSearch:true});
-if(g&&(fijo||lenta.has(e.clientId))){fin();return g}
+if(g&&(fijo||lenta.has(e.clientId)&&!/manifest/.test(u.pathname))){fin();return g}
 const red=fetch(e.request,fijo?{}:{cache:'no-cache'});
 if(nav&&g&&(await Promise.all(NUC.map(f=>c.match(new URL(f,self.registration.scope).href,{ignoreSearch:true})))).every(Boolean)){
 const r=await Promise.race([red.catch(()=>null),new Promise(r=>setTimeout(r,700))]);
