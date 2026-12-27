@@ -16,3 +16,7 @@ const r=await Promise.race([red.catch(()=>null),new Promise(r=>setTimeout(r,700)
 if(!r||!r.ok){lenta.set(e.resultingClientId,1);red.then(x=>x.ok&&renueva(c,x)).catch(()=>{}).finally(fin);return g}
 await c.put(self.registration.scope,r.clone());fin();return r}
 try{const r=await red;if(r.ok)await c.put(nav?self.registration.scope:K(u),r.clone());fin();return r}catch(x){fin();if(g)return g;throw x}})())});
+
+/* Avisos al celular: el mensaje solo dice cuántas fechas hay, sin nombres ni casos */
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(x){}e.waitUntil(self.registration.showNotification(d.t||'R&R',{body:d.b||'Tienes fechas por revisar.',tag:d.m||'aviso',icon:'iconos/rr-192-n3.png',badge:'iconos/aviso.png',lang:'es'}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{const l=await clients.matchAll({type:'window',includeUncontrolled:true}),c=l.find(x=>x.url.startsWith(self.registration.scope));if(c)return c.focus();return clients.openWindow(self.registration.scope+'#agenda')})())});

@@ -99,12 +99,32 @@ window.claude = { use: async (n) => { await dentro; return TIENE[n] || null; }, 
 /* ---- Instalar como app ---- */
 let ofrece = null; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ofrece = e; });
 const puesta = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true, ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+/* ---- Avisos al celular: la nube solo recibe fechas y tipos, nunca nombres ni casos ---- */
+const guia = () => Promise.race([navigator.serviceWorker.ready, new Promise((_, n) => setTimeout(() => n(new Error('sin servicio')), 8000))]);
+const sus = async () => (await guia()).pushManager.getSubscription();
+const b64 = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const pon = (q) => pide(sb.rpc('avisos_pon', { p_destino: q.endpoint, p_p256dh: b64(q.getKey('p256dh')), p_auth: b64(q.getKey('auth')) }));
+const AV = {
+  puede: () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window ? Notification.permission === 'denied' ? 'negado' : 'si' : ios && !puesta() ? 'instalar' : 'no',
+  activo: async () => { if (AV.puede() !== 'si' || Notification.permission !== 'granted') return false; const q = await sus(); if (!q) return false; const e = await pide(sb.rpc('avisos_estado', { p_destino: q.endpoint })); if (!e.activo) await pon(q); return true; },
+  activa: async () => {
+    if (await Notification.requestPermission() !== 'granted') return 'negado';
+    const { publica } = await pide(sb.rpc('avisos_estado', { p_destino: '' })), g = await guia(); let q = await g.pushManager.getSubscription();
+    if (q && q.options?.applicationServerKey && b64(q.options.applicationServerKey) !== publica) { await q.unsubscribe(); q = null; }
+    q ||= await g.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: publica });
+    try { await pon(q); } catch (e) { await q.unsubscribe().catch(() => {}); throw e; } return 'si';
+  },
+  quita: async () => { if (!('serviceWorker' in navigator) || !('PushManager' in window) || !await navigator.serviceWorker.getRegistration()) return; const q = await sus(); if (!q) return; const d = q.endpoint; await q.unsubscribe(); await pide(sb.rpc('avisos_quita', { p_destino: d })); },
+  prueba: async () => { const q = await sus(); return !!q && pide(sb.rpc('avisos_prueba', { p_destino: q.endpoint })); },
+  fechas: (l) => pide(sb.rpc('avisos_fechas', { p_seq: tope, p_l: l })),
+};
 window.Nube = {
   instalada: puesta,
   instala: async () => { if (!ofrece) return false; const e = ofrece; ofrece = null; e.prompt(); return true; },
   pasos: () => ios ? '<ol class="pasos"><li>Abre esta página en Safari.</li><li>Toca el botón Compartir, el cuadrado con una flecha hacia arriba.</li><li>Elige «Añadir a pantalla de inicio» y luego «Añadir».</li></ol>' : /Android/.test(navigator.userAgent) ? '<ol class="pasos"><li>Abre esta página en Chrome.</li><li>Toca los tres puntos de arriba a la derecha.</li><li>Elige «Instalar app» o «Añadir a pantalla de inicio».</li></ol>' : '<ol class="pasos"><li>Abre esta página en Chrome o Edge.</li><li>Busca el ícono de instalar al final de la barra de direcciones, o entra al menú del navegador.</li><li>Elige «Instalar R&amp;R». Si no aparece, puede que ya esté instalada.</li></ol>',
   perfil: '', get correo() { return yo?.email || ''; },
-  salir: async () => { await Nube.olvida(); await sb.auth.signOut({ scope: 'local' }); location.reload(); },
+  avisos: AV,
+  salir: async () => { await Promise.race([AV.quita().catch(() => {}), new Promise((r) => setTimeout(r, 4000))]); await Nube.olvida(); await sb.auth.signOut({ scope: 'local' }); location.reload(); },
   miembros: () => pide(sb.from('miembros').select('*').order('creado')),
   invita: (n, p) => pide(sb.rpc('invita', { p_nombre: n, p_perfil: p })),
   anula: (p) => pide(sb.rpc('anula', { p_perfil: p })),
