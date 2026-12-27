@@ -127,12 +127,12 @@ declare v bigint;
 begin
   if not privado.es_miembro() then raise exception 'sin permiso' using errcode = '42501'; end if;
   if jsonb_typeof(p_l) <> 'array' or jsonb_array_length(p_l) > 3000 then raise exception 'lista' using errcode = '22023'; end if;
-  select fechas_seq into v from privado.avisos_llave for update;
+  select fechas_seq into v from privado.avisos_llave where uno for update;
   if p_seq < v or p_seq > (select coalesce(max(seq), 0) from public.docs) then return false; end if;
-  delete from privado.avisos_fechas where true;
+  delete from privado.avisos_fechas where user_id is not null;
   insert into privado.avisos_fechas (user_id, dia, hora, clase)
     select (x->>'u')::uuid, (x->>'d')::date, nullif(x->>'h', '')::time, x->>'k' from jsonb_array_elements(p_l) x;
-  update privado.avisos_llave set fechas_seq = p_seq;
+  update privado.avisos_llave set fechas_seq = p_seq where uno;
   return true;
 end $$;
 revoke execute on function public.avisos_estado(text), public.avisos_pon(text,text,text), public.avisos_quita(text), public.avisos_prueba(text), public.avisos_fechas(bigint,jsonb) from public, anon;
