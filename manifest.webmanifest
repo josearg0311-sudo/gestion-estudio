@@ -21,13 +21,7 @@
       "type": "image/png"
     },
     {
-      "src": "iconos/rr-m192-n9.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "iconos/rr-m512-n9.png",
+      "src": "iconos/rr-m512-n10.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
