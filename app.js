@@ -887,7 +887,7 @@ setInterval(()=>{if(listo&&ME&&!AVE&&Nube.avisos){AVE='off';avE_().then(()=>{if(
 document.addEventListener('visibilitychange',()=>{if(document.hidden)avM_()});
 A.avq=async()=>{const p=(x,c='')=>{$('dlg').innerHTML=`${cab('Avisos en este equipo','Llegan aunque la app esté cerrada.')}<div class="ver avq_">${x}<div class="pie">${c}${btn('close','Cerrar')}</div></div>`;if(!$('dlg').open)$('dlg').showModal()};
 if(!Nube.avisos)return p('<p>Los avisos no están disponibles aquí.</p>');if(!AVE||AVE==='off'||AVE==='on')await avE_();
-const m=`<div class="avm_"><img src="iconos/rr-192-n3.png" alt="" width="40" height="40"><div><b>R&amp;R</b><span>Mañana tienes 1 plazo y 1 audiencia.</span></div></div>`,
+const m=`<div class="avm_"><img src="iconos/rr-192-n4.png" alt="" width="40" height="40"><div><b>R&amp;R</b><span>Mañana tienes 1 plazo y 1 audiencia.</span></div></div>`,
 h=`${m}<ul><li><b>7:30 de la mañana:</b> lo de hoy, los plazos que vencen en 3 días y lo que sigue vencido.</li><li><b>5:30 de la tarde:</b> lo de mañana. El viernes, también lo del lunes.</li><li><b>Una hora antes:</b> cada audiencia o cita que tenga hora.</li></ul><p class="mut">Te llega solo lo que está a tu nombre. El mensaje nunca dice clientes ni casos.</p>`;
 if(AVE==='on')return p(`<p class="avo_" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Activos en este equipo</p>${h}`,btn('avqP','Enviar una prueba','p')+btn('avqN','Desactivar'));
 if(AVE==='instalar')return p(`${m}<p>En iPhone, los avisos solo funcionan con la app instalada. Instálala, ábrela desde su ícono y vuelve a entrar aquí.</p>${Nube.pasos()}`);
