@@ -1,5 +1,5 @@
 /* Guarda la página (no los datos) para que abra rápido. Los datos siempre vienen de la nube. */
-const V='estudio-8';
+const V='estudio-9';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('estudio-')&&k!==V)await caches.delete(k);await clients.claim()})()));
 /* Con buena señal, siempre lo último de la red. Si la red tarda más de 0,7 s, abre lo guardado (página y programas de la
@@ -18,5 +18,5 @@ await c.put(self.registration.scope,r.clone());fin();return r}
 try{const r=await red;if(r.ok)await c.put(nav?self.registration.scope:K(u),r.clone());fin();return r}catch(x){fin();if(g)return g;throw x}})())});
 
 /* Avisos al celular: el mensaje solo dice cuántas fechas hay, sin nombres ni casos */
-self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(x){}e.waitUntil(self.registration.showNotification(d.t||'R&R',{body:d.b||'Tienes fechas por revisar.',tag:d.m||'aviso',icon:'iconos/rr-192-n4.png',badge:'iconos/aviso.png',lang:'es'}))});
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(x){}e.waitUntil(self.registration.showNotification(d.t||'R&R',{body:d.b||'Tienes fechas por revisar.',tag:d.m||'aviso',icon:'iconos/rr-192-n5.png',badge:'iconos/aviso.png',lang:'es'}))});
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{const l=await clients.matchAll({type:'window',includeUncontrolled:true}),c=l.find(x=>x.url.startsWith(self.registration.scope));if(c)return c.focus();return clients.openWindow(self.registration.scope+'#agenda')})())});
