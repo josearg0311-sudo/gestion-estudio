@@ -1,5 +1,5 @@
 /* Guarda la página (no los datos) para que abra rápido. Los datos siempre vienen de la nube. */
-const V='estudio-10';
+const V='estudio-11';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('estudio-')&&k!==V)await caches.delete(k);await clients.claim()})()));
 /* Con buena señal, siempre lo último de la red. Si la red tarda más de 0,7 s, abre lo guardado (página y programas de la
