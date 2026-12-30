@@ -945,7 +945,7 @@ avM_=async()=>{if(!Nube.avisos||avW_||!listo||!DK||!ME||!UID||RED||OUT.length||D
 avE_=async()=>{if(!Nube.avisos)return;const p=Nube.avisos.puede();try{AVE=p==='si'?await Nube.avisos.activo()?'on':'off':p}catch(e){AVE='off'}};
 setInterval(()=>{if(listo&&ME&&!AVE&&Nube.avisos){AVE='off';avE_().then(()=>{if(AVE!=='on')remoto()})}avM_()},4000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)avM_()});
-A.avq=async()=>{const p=(x,c='')=>{$('dlg').innerHTML=`${cab('Avisos en este equipo','Llegan aunque la app esté cerrada.')}<div class="ver avq_">${x}<div class="pie">${c}${btn('close','Cerrar')}</div></div>`;if(!$('dlg').open)$('dlg').showModal()};
+A.avq=async()=>{if(!$('dlg').open)avX_='';const p=(x,c='')=>{$('dlg').innerHTML=`${cab('Avisos en este equipo','Llegan aunque la app esté cerrada.')}<div class="ver avq_">${x}<div class="pie">${c}${btn('close','Cerrar')}</div></div>`;if(!$('dlg').open)$('dlg').showModal()};
 if(!Nube.avisos)return p('<p>Los avisos no están disponibles aquí.</p>');if(!AVE||AVE==='off'||AVE==='on')await avE_();
 const m=`<div class="avm_"><img src="iconos/rr-192-n6.png" alt="" width="40" height="40"><div><b>R&amp;R</b><span>Mañana tienes 1 plazo y 1 audiencia.</span></div></div>`,
 h=`${m}<ul><li><b>7:30 de la mañana:</b> lo de hoy, los plazos que vencen en 3 días y lo que sigue vencido.</li><li><b>5:30 de la tarde:</b> lo de mañana. El viernes, también lo del lunes.</li><li><b>Una hora antes:</b> cada audiencia o cita que tenga hora.</li></ul><p class="mut">Te llega solo lo que está a tu nombre. El mensaje nunca dice clientes ni casos.</p>`;
@@ -953,9 +953,13 @@ if(AVE==='on')return p(`<p class="avo_" role="status"><svg viewBox="0 0 24 24" a
 if(AVE==='instalar')return p(`${m}<p>En iPhone, los avisos solo funcionan con la app instalada. Instálala, ábrela desde su ícono y vuelve a entrar aquí.</p>${Nube.pasos()}`);
 if(AVE==='negado')return p('<p>Este equipo tiene bloqueados los avisos de la app. Ábrelos así y vuelve a entrar aquí:</p><ol class="pasos"><li>Entra a los ajustes de tu equipo, o toca el candado junto a la dirección de la página.</li><li>Busca Notificaciones en R&amp;R o en esta página.</li><li>Elige «Permitir».</li></ol>');
 if(AVE==='no')return p('<p>Este navegador no puede recibir avisos. Prueba con Chrome, Edge o Safari al día.</p>');
-p(h,btn('avqS','Activar avisos','p'))};
+p(`<div id="avx" role="status">${avX_}</div>${h}`,btn('avqS',avX_?'Volver a intentar':'Activar avisos','p'))};
 let avB_=0;const avU_=f=>async()=>{if(avB_)return;avB_=1;try{await f()}catch(e){toast('No se pudo. Revisa tu internet y vuelve a intentarlo.')}avB_=0};
-A.avqS=avU_(async()=>{const r=await Nube.avisos.activa();AVE=r==='si'?'on':Nube.avisos.puede()==='negado'?'negado':'off';if(AVE==='on'){avM_();Nube.avisos.prueba().catch(()=>{});toast('Avisos activados. En unos segundos te llega uno de prueba.')}if($('dlg').open)A.avq();draw()});
+/* La respuesta va dentro de la ventana: el navegador puede esconder su pregunta y no contestar nunca */
+let avX_='';const avG_=t=>`<div class="avx_"><b>${t}</b><p>El navegador pregunta arriba, junto a la dirección de la página. Si no ves la pregunta:</p><ol><li>Toca la campana o el ícono que está a la izquierda de la dirección.</li><li>En «Notificaciones», elige «Permitir».</li><li>Recarga la página y entra otra vez aquí.</li></ol></div>`,avD_=x=>{avX_=x;const e=$('avx');if(e){e.innerHTML=x;e.scrollIntoView({block:'nearest'})}};
+A.avqS=avU_(async()=>{let r;const pide=Notification.permission!=='granted';avD_(pide?avG_('Ahora elige «Permitir»'):'<div class="avx_"><b>Activando…</b></div>');
+try{r=await Nube.avisos.activa()}catch(e){avD_('<div class="avx_"><b>No se pudo activar</b><p>El permiso ya está dado, pero falló la conexión. Revisa tu internet y vuelve a intentarlo. Si usas Brave, activa en sus ajustes los servicios de Google para mensajes.</p></div>');return}
+avX_=r==='si'?'':avG_('Todavía no se activó');AVE=r==='si'?'on':Nube.avisos.puede()==='negado'?'negado':'off';if(AVE==='on'){avM_();Nube.avisos.prueba().catch(()=>{});toast('Avisos activados. En unos segundos te llega uno de prueba.')}if($('dlg').open)A.avq();draw()});
 A.avqN=avU_(async()=>{await Nube.avisos.quita();AVE='off';toast('Este equipo ya no recibe avisos');if($('dlg').open)A.avq()});
 A.avqP=avU_(async()=>{toast(await Nube.avisos.prueba()?'Enviada. Llega en unos segundos.':'Espera unos segundos antes de pedir otra.')});
 /* ---- Formatos con los datos exactos del caso y sus pagos ---- */
