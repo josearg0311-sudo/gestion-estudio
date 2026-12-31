@@ -129,6 +129,7 @@ window.Nube = {
   invita: (n, p) => pide(sb.rpc('invita', { p_nombre: n, p_perfil: p })),
   anula: (p) => pide(sb.rpc('anula', { p_perfil: p })),
   codigoClave: (u) => pide(sb.rpc('codigo_clave', { p_uid: u })),
+  rescate: () => pide(sb.rpc('codigo_rescate')), hayRescate: () => pide(sb.rpc('rescate_estado')),
   acceso: (u, a) => pide(sb.rpc('acceso', { p_uid: u, p_activo: a })),
   cambia: async (antes, clave) => { const a = await sb.auth.signInWithPassword({ email: yo.email, password: antes }); if (a.error) return a.error.code === 'invalid_credentials' ? 'Tu clave actual no es correcta.' : 'No se pudo comprobar. Vuelve a intentarlo.'; const r = await sb.auth.updateUser({ password: clave }); return r.error ? dice(r.error) : ''; },
   enlace: (c) => location.origin + location.pathname + '#invitacion-' + c, enlaceClave: (c) => location.origin + location.pathname + '#clave-' + c,
@@ -147,7 +148,7 @@ const cta = async (d) => { let r; try { r = await fetch(SITIO + '/functions/v1/c
 const entra = async (email, password) => { const r = await sb.auth.signInWithPassword({ email, password }); if (r.error) throw r.error; await pasa(r.data.session); };
 const P = {
   entrar(correo = '', aviso = '') {
-    pinta(`<img class="ap" src="iconos/rr-192-n6.png" alt="" width="112" height="112"><h1>R&amp;R</h1><p>${aviso || 'La oficina del estudio. Entra con tu cuenta.'}</p><form id="nf">${campo('nc', 'Correo', 'email', 'username', correo)}${campo('nk', 'Clave', 'password', 'current-password')}${verC}<p class="err" role="alert"></p><button class="b p">Entrar</button><div class="bts" style="margin-top:14px"><button type="button" class="b" data-n="crear">Crear mi cuenta y clave</button><button type="button" class="b" data-n="olvide">Olvidé mi clave</button></div></form>`);
+    pinta(`<img class="ap" src="iconos/rr-192-n6.png" alt="" width="112" height="112"><h1>R&amp;R</h1><p>${aviso || 'Tus casos, plazos y cobros en un solo lugar.'}</p><form id="nf">${campo('nc', 'Correo', 'email', 'username', correo)}${campo('nk', 'Clave', 'password', 'current-password')}${verC}<p class="err" role="alert"></p><button class="b p">Entrar</button><button type="button" class="ol_" data-n="olvide">Olvidé mi clave</button><p class="inv_">¿Te invitaron al estudio? <button type="button" class="ol_" data-n="crear">Crea tu cuenta</button></p></form>`);
     forma(() => entra($('nc').value.trim(), $('nk').value));
   },
   crear(codigo = '') {
@@ -155,7 +156,7 @@ const P = {
     forma(async () => { const k = $('nk').value, c = $('nc').value.trim(); if (k !== $('n2').value) return err('Las dos claves no coinciden.'); if (k.length < 8) return err(dice('clave')); await cta({ accion: 'crear', codigo: $('ni').value, correo: c, clave: k }); await entra(c, k); });
   },
   olvide(codigo = '') {
-    pinta(`<h1>Elige otra clave</h1><p>Pide a Dirección un código para cambiar tu clave. Lo saca en Ajustes, Cuentas.</p><form id="nf">${campo('ni', 'Código', 'text', 'off', codigo)}${campo('nk', 'Clave nueva', 'password', 'new-password')}${campo('n2', 'Repítela', 'password', 'new-password')}${verC}<p class="err" role="alert"></p><div class="bts"><button class="b p">Cambiar clave</button><button type="button" class="b" data-n="entrar">Volver</button></div></form>`);
+    pinta(`<h1>Elige otra clave</h1><p>Escribe tu código. Si diriges el estudio, usa tu código de rescate. Si eres del equipo, pídelo a Dirección: lo saca en Ajustes, Cuentas.</p><form id="nf">${campo('ni', 'Código', 'text', 'off', codigo)}${campo('nk', 'Clave nueva', 'password', 'new-password')}${campo('n2', 'Repítela', 'password', 'new-password')}${verC}<p class="err" role="alert"></p><div class="bts"><button class="b p">Cambiar clave</button><button type="button" class="b" data-n="entrar">Volver</button></div></form>`);
     forma(async () => { const k = $('nk').value; if (k !== $('n2').value) return err('Las dos claves no coinciden.'); if (k.length < 8) return err(dice('clave')); const r = await cta({ accion: 'clave', codigo: $('ni').value, clave: k }); await entra(r.correo, k); });
   },
   ver(b) { const l = [...document.querySelectorAll('#nk,#n2')], v = l[0].type === 'password'; l.forEach((x) => { x.type = v ? 'text' : 'password'; }); b.textContent = v ? 'Ocultar clave' : 'Mostrar clave'; },

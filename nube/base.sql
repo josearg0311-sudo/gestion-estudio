@@ -142,6 +142,20 @@ begin
   end if;
 end $$;
 
+-- Codigo de rescate: Direccion lo guarda fuera de la app por si olvida su propia clave. Vale una sola vez, 5 años.
+create function public.codigo_rescate() returns text language plpgsql security definer set search_path = '' as $$
+declare c text;
+begin
+  if not privado.es_dueno() then raise exception 'sin permiso' using errcode = '42501'; end if;
+  c := public.codigo_clave((select auth.uid()));
+  update privado.codigos set vence = now() + interval '5 years' where huella = encode(extensions.digest(replace(c, '-', ''), 'sha256'), 'hex');
+  return c;
+end $$;
+create function public.rescate_estado() returns boolean language sql stable security definer set search_path = '' as $$
+  select privado.es_dueno() and exists (select 1 from privado.codigos where user_id = (select auth.uid()) and tipo = 'clave' and usado is null and vence > now() + interval '8 days') $$;
+revoke all on function public.codigo_rescate(), public.rescate_estado() from public, anon, authenticated;
+grant execute on function public.codigo_rescate(), public.rescate_estado() to authenticated;
+
 -- Lo usa solo la funcion «cuentas» del servidor.
 create function public.toma_codigo(p_huella text, p_tipos text[], p_correo text) returns table (id uuid, tipo text, nombre text, perfil text, user_id uuid)
 language sql security definer set search_path = '' as $$
